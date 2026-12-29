@@ -12,7 +12,8 @@ This library provides a multi-width SPI-based master for talking to an FPGA-side
 - `src/WishboneSPI.h` — Public header with API and protocol constants.
 - `src/WishboneSPI.cpp` — PapilioSPI-based implementation (SPI Mode 1, MSB-first, <=4 MHz).
 - `gateware/pwb_spi_wb_bridge.v` — Multi-width SPI-to-Wishbone bridge with FIFO buffering (requires fifo_sync.v).
-- [`examples/legacy/simple_spi_wb_bridge.v`](examples/legacy/simple_spi_wb_bridge.v) — Deprecated 8-bit bridge, available for manual builds only. Use `pwb_spi_wb_bridge` for new designs.
+- `gateware/constraints/papilio_retrocade.cst` — SPI pin map for the Papilio RetroCade (ESP32 GPIO 1-4).
+- `gateware/archive/` — Deprecated 8-bit bridge copies and UART debug helper, not built. `simple_spi_wb_bridge` lives in `papilio_spi_slave`; use `pwb_spi_wb_bridge` for new designs.
 - `gateware/wb_address_decoder*.v` — Wishbone address fanout helpers.
 - `tests/sim/` — Simulation testbenches with VCD for multi-width bridge testing.
 - `tests/hw/` — ESP32 hardware regression tests.
@@ -105,8 +106,15 @@ a byte address without duplicating the address calculation. It returns `false`
 and leaves `baseAddress` unchanged if the slot is outside 0–31. Slot 0 is
 reserved for system use. Raw addresses remain available for extended-tier devices.
 
+SPI pins on the Papilio RetroCade: ESP32 GPIO 1 = CLK (FPGA A9), GPIO 2 = MOSI (L12), GPIO 3 = CS (J11), GPIO 4 = MISO (F10); see `gateware/constraints/papilio_retrocade.cst`. Do not use GPIO 10-13: GPIO12 couples into the reset line on GPIO13.
+
 ```cpp
 #include "WishboneSPI.h"
+
+#define SPI_CLK  1
+#define SPI_MOSI 2
+#define SPI_CS   3
+#define SPI_MISO 4
 
 SPIClass fpgaSPI;
 

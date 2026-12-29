@@ -176,7 +176,7 @@ Parameterized Wishbone register block for testing.
 - Synchronous reset clears all registers to RESET_VALUE
 
 ### Legacy Modules (deprecated)
-- `examples/legacy/simple_spi_wb_bridge.v`: 8-bit only bridge, excluded from automatic gateware discovery (use `pwb_spi_wb_bridge` instead)
+- `gateware/archive/`: archived 8-bit bridge copy (`simple_spi_wb_bridge.v`), its debug variant and `uart_tx.v`. Not built. The live `simple_spi_wb_bridge` module is in `papilio_spi_slave`; use `pwb_spi_wb_bridge` instead
 - `wb_address_decoder*.v`: Flat address decoders (superseded by `pwb_wb_interconnect`)
 
 ## Firmware API
@@ -229,7 +229,16 @@ uint32_t wishboneRead(uint32_t address);                // Calls wishboneRead32
 
 ## Pin Assignments
 
-No fixed pin assignments - configure in top-level constraints:
+`gateware/constraints/papilio_retrocade.cst` maps the SPI link on the Papilio RetroCade to ESP32 GPIO 1-4. Never use GPIO 10-13 (GPIO12 couples into the reset line on GPIO13).
+
+| Signal | ESP32 GPIO | FPGA pin |
+|--------|-----------|----------|
+| `spi_sclk` | 1 | A9 |
+| `spi_mosi` | 2 | L12 |
+| `spi_cs_n` | 3 | J11 |
+| `spi_miso` | 4 | F10 |
+
+Port names:
 - `spi_sclk`: SPI clock to FPGA
 - `spi_cs_n`: Chip select (active low)
 - `spi_mosi`: Master Out (ESP32), Slave In (FPGA)
@@ -335,7 +344,7 @@ Macros leave the port list open — close with `);`. Extra I/O goes before the c
 ```verilog
 // Uncomment ,`PWB_EXT_PORTS in pwb_wb_system port list, then:
 `EXT_CONNECT(wb_bram #(.ADDR_WIDTH(10), .DATA_WIDTH(32)), ext_bram));
-// Access from ESP32: wb.wishboneRead32(0x2000);
+// Access from ESP32: wishboneRead32(0x2000);
 ```
 
 ### Swap a Peripheral
