@@ -1,6 +1,6 @@
 {
   "name": "papilio_wishbone_bus",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "keywords": [
     "wishbone",
     "spi",
@@ -28,6 +28,10 @@
     {
       "name": "papilio_spi_slave",
       "version": "*"
+    },
+    {
+      "name": "papilio_os",
+      "version": ">=0.3.0"
     }
   ],
   "export": {

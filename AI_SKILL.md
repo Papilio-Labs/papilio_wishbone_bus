@@ -275,6 +275,21 @@ pio test
 python run_all_tests.py  # Runs both sim and hw tests
 ```
 
+## Papilio OS commands (`wb`)
+
+Build with `-DENABLE_PAPILIO_OS` and the library registers four commands with Papilio OS when you call `wishboneInit()`. They work from the interactive CLI and, with `papilio_os` 0.4.0 or later, through machine mode (for example from the Papilio Loader MCP server, as `wishbone_read`, `wishbone_write` and `wishbone_dump`).
+
+| Command | What it does | Read-only |
+|---|---|---|
+| `wb read <addr> [width]` | Read 8, 16, 24 or 32 bits (default 8) | yes |
+| `wb write <addr> <value> [width]` | Write 8, 16, 24 or 32 bits (default 8) | no |
+| `wb dump <addr> <count> [width]` | Burst read 1-256 words as a hex table | yes |
+| `wb ready` | Is the bus initialised | yes |
+
+Addresses and values take decimal or `0x` hex. This version of the library addresses the slot and extended tiers (`0x0000`-`0xFFFF`); an address above `0xFFFF` is refused, and so is a dump that runs past it. Values must fit the width. `wishboneIsInitialized()` is the matching C++ function.
+
+Hardware test: `tests/hw/os_plugin/` (ESP32 app plus `wb_os_test.py`).
+
 ## Common Operations
 
 ### Instantiate Bridge in Top Module
