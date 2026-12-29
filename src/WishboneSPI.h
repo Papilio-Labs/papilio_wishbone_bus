@@ -18,6 +18,9 @@ inline bool wishboneSlotBaseAddress(int slot, uint16_t& baseAddress) {
 // This waits for the FPGA bootloader to complete before returning
 void wishboneInit(SPIClass* spi, int cs_pin);
 
+// True once wishboneInit() has set up the SPI link (does not talk to the FPGA)
+bool wishboneIsInitialized();
+
 // Wait for FPGA to be ready (called automatically by wishboneInit)
 // Returns true if FPGA responded, false if timeout
 // bootloaderDelayMs: time to wait for bootloader (default 4000ms for 3s bootloader + margin)

@@ -23,3 +23,7 @@ SPI pins: GPIO 1 (CLK), 2 (MOSI), 3 (CS), 4 (MISO). Do not use GPIO 10-13: GPIO1
 3. Open the serial monitor at 115200 baud: every pass prints `[PASS]`, failures print `[FAIL]`.
 
 Keep this copy in sync with `main_wb_bridge_test.cpp` if the tests change.
+
+## Papilio OS commands
+
+`os_plugin/` is a second ESP32 app (build flag `-DENABLE_PAPILIO_OS`) that exposes the `wb` commands and the RGB LED plugin, and `os_plugin/wb_os_test.py COM10` checks them through machine mode: 8/16/24/32-bit reads and writes in slot 0 and the BRAM, burst dumps, refusals, and the LED registers after `rgbled setrgb 25 0 25`. Needs `papilio_os` 0.4.0 or later and pyserial. Opening the serial port reboots the board; the script waits for it.

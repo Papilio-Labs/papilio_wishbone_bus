@@ -1,4 +1,7 @@
 #include "WishboneSPI.h"
+#ifdef ENABLE_PAPILIO_OS
+#include "PapilioWishboneBusOS.h"
+#endif
 
 static PapilioSPI _wbSpi;
 static bool _wbInitialized = false;
@@ -7,7 +10,14 @@ static bool _fpgaReady = false;
 static const uint32_t kWbDataHz = 4000000;  // 4 MHz - validated max for papilio_spi_slave
 static const uint32_t kWbProbeHz = 4000000; // Validated max for papilio_spi_slave
 
+bool wishboneIsInitialized() {
+  return _wbInitialized;
+}
+
 void wishboneInit(SPIClass* spi, int cs_pin) {
+#ifdef ENABLE_PAPILIO_OS
+  papilioWishboneBusOSRegister();   // wb read / write / dump / ready for Papilio OS
+#endif
   _wbInitialized = _wbSpi.begin(spi, cs_pin, kWbDataHz, SPI_MODE1);
   _wbSpi.setMode(SPI_MODE1);
   _wbSpi.setSpeed(kWbDataHz);
