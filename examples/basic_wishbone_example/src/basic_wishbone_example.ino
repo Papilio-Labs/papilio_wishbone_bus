@@ -4,11 +4,11 @@
 #include <SPI.h>
 #include "WishboneSPI.h"
 
-// Adjust pins to your board
-#define SPI_CLK   12
-#define SPI_MOSI  11
-#define SPI_MISO  9
-#define SPI_CS    10
+// Papilio RetroCade SPI pins (GPIO 1-4). Never use GPIO 10-13.
+#define SPI_CLK   1
+#define SPI_MOSI  2
+#define SPI_MISO  4
+#define SPI_CS    3
 
 SPIClass *fpgaSPI = nullptr;
 

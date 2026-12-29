@@ -1,29 +1,72 @@
 {
   "name": "papilio_wishbone_bus",
   "version": "0.4.0",
-  "keywords": ["wishbone", "spi", "papilio"],
+  "keywords": [
+    "wishbone",
+    "spi",
+    "papilio"
+  ],
   "description": "Papilio Wishbone Bus library with 32-bit SPI-to-Wishbone bridge supporting multi-width transfers, burst mode, and FIFO buffering.",
   "repository": {
     "type": "git",
     "url": "https://github.com/Papilio-Labs/papilio_wishbone_bus.git"
   },
   "authors": [
-    { "name": "GadgetFactory" }
+    {
+      "name": "Papilio Labs",
+      "maintainer": true
+    }
   ],
   "license": "MIT",
-  "frameworks": ["arduino"],
-  "platforms": ["espressif32"],
+  "frameworks": [
+    "arduino"
+  ],
+  "platforms": [
+    "espressif32"
+  ],
   "dependencies": [
     {
       "name": "papilio_spi_slave",
       "version": "*"
     }
   ],
-  "export": ["src/*.h", "src/*.cpp", "gateware/*"],
+  "export": {
+    "include": [
+      "gateware/*.v",
+      "gateware/*.sv",
+      "gateware/*.vhd",
+      "gateware/*.vh",
+      "gateware/constraints/*.cst",
+      "src/*.h",
+      "src/*.cpp",
+      "examples/**",
+      "tests/**",
+      "README.md",
+      "AI_SKILL.md"
+    ]
+  },
   "papilio": {
     "schema_version": "1.0",
     "gateware": {
       "modules": [
+        {
+          "name": "pwb_wb_system",
+          "file": "gateware/pwb_wb_system.v",
+          "description": "Canonical top-level bus: reset generator, SPI bridge and 3-tier interconnect with SLOT_CONNECT / EXT_CONNECT helper macros",
+          "parameters": {
+            "NUM_SLOTS": 8
+          },
+          "ports": {
+            "clk": "System clock (27 MHz)",
+            "rst_o": "Reset for user modules",
+            "spi_sclk": "SPI clock from ESP32",
+            "spi_mosi": "SPI MOSI",
+            "spi_miso": "SPI MISO",
+            "spi_cs_n": "SPI chip select (active low)",
+            "slot_*": "Slot Wishbone ports (use PWB_SLOT_PORTS)",
+            "ext_*": "Extended-tier Wishbone ports (use PWB_EXT_PORTS)"
+          }
+        },
         {
           "name": "pwb_spi_wb_bridge",
           "file": "gateware/pwb_spi_wb_bridge.v",
@@ -38,22 +81,64 @@
             "spi_miso": "spi_miso",
             "spi_cs_n": "spi_cs_n"
           },
-          "template": "// Papilio Wishbone SPI-to-Wishbone Bridge (32-bit)\npwb_spi_wb_bridge #(\n    .FIFO_DEPTH(64),\n    .ALMOST_FULL_THRESHOLD(4),\n    .ALMOST_EMPTY_THRESHOLD(4)\n) ${INSTANCE_NAME}_inst (\n    .clk(clk),\n    .rst(rst),\n    // SPI Interface\n    .spi_sclk(spi_sclk),\n    .spi_mosi(spi_mosi),\n    .spi_miso(spi_miso),\n    .spi_cs_n(spi_cs_n),\n    // Wishbone Master Interface\n    .wb_adr_o(wb_adr),\n    .wb_dat_o(wb_dat_m2s),\n    .wb_dat_i(wb_dat_s2m),\n    .wb_sel_o(wb_sel),\n    .wb_we_o(wb_we),\n    .wb_cyc_o(wb_cyc),\n    .wb_stb_o(wb_stb),\n    .wb_ack_i(wb_ack),\n    // FIFO Status (optional monitoring)\n    .fifo_rx_almost_full(),\n    .fifo_tx_almost_empty()\n);"
+          "template": "// Papilio Wishbone SPI-to-Wishbone Bridge (32-bit)\npwb_spi_wb_bridge #(\n    .FIFO_DEPTH(64),\n    .ALMOST_FULL_THRESHOLD(4),\n    .ALMOST_EMPTY_THRESHOLD(4)\n) ${INSTANCE_NAME}_inst (\n    .clk(clk),\n    .rst(rst),\n    // SPI Interface\n    .spi_sclk(spi_sclk),\n    .spi_mosi(spi_mosi),\n    .spi_miso(spi_miso),\n    .spi_cs_n(spi_cs_n),\n    // Wishbone Master Interface\n    .wb_adr_o(wb_adr),\n    .wb_dat_o(wb_dat_m2s),\n    .wb_dat_i(wb_dat_s2m),\n    .wb_sel_o(wb_sel),\n    .wb_we_o(wb_we),\n    .wb_cyc_o(wb_cyc),\n    .wb_stb_o(wb_stb),\n    .wb_ack_i(wb_ack),\n    // FIFO Status (optional monitoring)\n    .fifo_rx_almost_full(),\n    .fifo_tx_almost_empty()\n);",
+          "description": "SPI-to-Wishbone bridge, 8/16/32-bit transfers, burst mode, FIFO buffering"
+        },
+        {
+          "name": "pwb_wb_interconnect",
+          "file": "gateware/pwb_wb_interconnect.v",
+          "description": "Address decoder and fan-out for slots (0x0000-0x1FFF, 256 bytes each) and the extended tier (0x2000-0xFFFF)",
+          "parameters": {
+            "NUM_SLOTS": 32,
+            "SLOT_ADDR_BITS": 8
+          },
+          "ports": {
+            "wb_*": "Wishbone master side",
+            "slot_*": "Flattened slot buses",
+            "ext_*": "Extended-tier bus"
+          }
+        },
+        {
+          "name": "pwb_wb_ext_router",
+          "file": "gateware/pwb_wb_ext_router.v",
+          "description": "Optional router that splits the extended tier among several peripherals",
+          "parameters": {
+            "NUM_EXT_SLOTS": 4
+          },
+          "ports": {
+            "wb_*": "Wishbone slave side",
+            "slot_*": "Flattened extended slots"
+          }
         }
       ],
-      "additional_files": []
+      "additional_files": [
+        "gateware/pwb_bus_wires.vh",
+        "gateware/wb_address_decoder.v",
+        "gateware/wb_address_decoder_4.v"
+      ]
     },
     "wishbone": {
       "type": "bridge",
       "data_width": 32,
-      "address_range": "0x0000-0xFFFF"
+      "addr_width": 16,
+      "supports_burst": true,
+      "address_range": "0x0000-0xFFFF (slots 0x0000-0x1FFF, extended tier 0x2000-0xFFFF)"
     },
     "esp32": {
+      "class": "WishboneSPI",
       "class_name": "WishboneSPI",
-      "headers": ["WishboneSPI.h"],
+      "header": "WishboneSPI.h",
+      "headers": [
+        "WishboneSPI.h"
+      ],
       "constructor_args": [],
-      "init_code": "${VAR}.begin();",
-      "dependencies": ["papilio_spi_slave"]
+      "init_code": "wishboneInit(&fpgaSPI, SPI_CS);",
+      "dependencies": [
+        "papilio_spi_slave"
+      ]
+    },
+    "constraints": {
+      "papilio_retrocade": "gateware/constraints/papilio_retrocade.cst"
     }
   }
 }

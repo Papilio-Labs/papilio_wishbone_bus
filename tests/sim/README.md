@@ -1,6 +1,6 @@
 # Simulation and VCD Analysis
 
-Artifacts for sim-based Wishbone bridge testing live here. The testbench wires `simple_spi_wb_bridge` to `wb_register_block`, drives Mode 1 SPI stimuli, and emits a VCD for inspection and scripted checks.
+Artifacts for sim-based Wishbone bridge testing live here. The testbenches exercise `pwb_spi_wb_bridge`, the interconnect and the external router, drives Mode 1 SPI stimuli, and emits a VCD for inspection and scripted checks.
 
 ## Run
 
