@@ -120,7 +120,7 @@ module pwb_wb_system #(
     // =========================================================================
     pwb_wb_interconnect #(
         .NUM_SLOTS(NUM_SLOTS)
-    ) interconnect (
+    ) u_interconnect (
         .clk(clk),
         .rst(rst),
 

@@ -18,7 +18,7 @@
 //   - Slot 0 reserved for system control
 //
 // Usage in top.v:
-//   pwb_wb_interconnect #(.NUM_SLOTS(8)) interconnect (
+//   pwb_wb_interconnect #(.NUM_SLOTS(8)) u_interconnect (
 //       .clk(clk_27mhz),
 //       .rst(rst),
 //       .wb_adr_i(wb_adr_from_spi_bridge),
