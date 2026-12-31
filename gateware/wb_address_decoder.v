@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Wishbone address decoder
 // Maps address ranges to peripheral select lines
 

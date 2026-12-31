@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Simple SPI to Wishbone Bridge with Read/Write Support
 // Protocol: [CMD][ADDR_HI][ADDR_LO][DATA]
 //   CMD=0x00: Read  - returns data on MISO during 4th byte

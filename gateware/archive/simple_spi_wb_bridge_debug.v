@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Simple SPI to Wishbone Bridge with UART Debug
 // Protocol: [CMD][ADDR][DATA] where CMD=0x01 for write
 

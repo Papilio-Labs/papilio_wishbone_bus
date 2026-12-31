@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Papilio Wishbone System
 // High-level wrapper that encapsulates the complete bus infrastructure:
 //   - Reset generation (16-cycle startup)

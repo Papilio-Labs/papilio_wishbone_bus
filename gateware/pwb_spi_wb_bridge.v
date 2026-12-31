@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Papilio Wishbone SPI-to-Wishbone Bridge with Multi-Width, Burst, and FIFO Support
 //
 // Protocol: [CMD][ADDR_HI][ADDR_LO][DATA...] (single-word)

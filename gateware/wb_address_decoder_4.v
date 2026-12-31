@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // wb_address_decoder_4.v
 // Wishbone address decoder for 4 slaves
 // Extended from 3-slave version - now supports 16-bit addressing

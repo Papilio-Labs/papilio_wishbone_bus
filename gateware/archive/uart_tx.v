@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Simple UART transmitter module (copied)
 module uart_tx (
     input wire clk,

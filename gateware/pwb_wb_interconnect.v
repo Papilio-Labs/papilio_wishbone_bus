@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Papilio Wishbone Interconnect
 // Three-tier address decoder and signal router for Wishbone peripherals
 //

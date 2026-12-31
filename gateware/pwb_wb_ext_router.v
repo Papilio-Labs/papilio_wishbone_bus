@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Papilio Wishbone Bus — Extended Tier Router
 //
 // Routes Wishbone transactions within the extended address space (0x2000–0xFFFF)

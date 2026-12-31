@@ -1,4 +1,4 @@
-// Basic example for papilio_wishbone_spi_master
+// Basic example for papilio_wishbone_bus
 // Demonstrates initializing the SPI/Wishbone helper and performing a write/read
 
 #include <SPI.h>
